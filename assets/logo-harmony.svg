@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 296 56" fill="none" role="img" aria-label="Ваша Гармония">
+  <!-- Emblem: interlocking golden-ratio harmony arcs -->
+  <g transform="translate(4, 4)">
+    <circle cx="24" cy="24" r="22" stroke="#1D3C34" stroke-width="1.35" opacity="0.22"/>
+    <path d="M12 31C12 20 19 11 31 11C28 21 22 29 12 31Z" fill="#1D3C34"/>
+    <path d="M36 17C36 28 29 37 17 37C20 27 26 19 36 17Z" fill="#B88E5A" opacity="0.9"/>
+    <circle cx="24" cy="24" r="2.4" fill="#FAF7F2"/>
+  </g>
+  <!-- Brand Wordmark -->
+  <text x="60" y="27" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="600" letter-spacing="0.2" fill="#1D3C34">Ваша Гармония</text>
+  <text x="61" y="43" font-family="Arial, sans-serif" font-size="9" font-weight="700" letter-spacing="1.6" fill="#766855">ЭСТЕТИКА · ТЕЛО · МЕДИЦИНА</text>
+</svg>

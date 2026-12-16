@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Нейминг и свободные домены — V Brothers AI Consulting</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #082948;
+      --navy-mid: #163656;
+      --gold: #E2B880;
+      --gold-dark: #9B733C;
+      --paper: #F6F4EE;
+      --white: #FFFFFF;
+      --ink: #12202E;
+      --muted: #526273;
+      --border: rgba(8, 41, 72, 0.14);
+      --green: #16794B;
+      --green-bg: #E7F5EE;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page-wrap {
+      max-width: 1080px;
+      margin: 28px auto 48px;
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 22px 60px rgba(8, 41, 72, 0.12);
+      border: 1px solid var(--border);
+    }
+    /* V Brothers Brand Header */
+    .vb-header {
+      background: linear-gradient(135deg, #061F38 0%, #082948 55%, #163656 100%);
+      color: var(--paper);
+      padding: 36px 44px 32px;
+      position: relative;
+    }
+    .vb-header__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(226, 184, 128, 0.35);
+      margin-bottom: 24px;
+    }
+    .vb-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .vb-logo svg {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+    }
+    .vb-logo__name {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #FFFFFF;
+      line-height: 1.05;
+    }
+    .vb-logo__sub {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 3px;
+    }
+    .vb-header__actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .vb-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: 0.2s ease;
+    }
+    .vb-btn--gold {
+      background: var(--gold);
+      color: var(--navy);
+    }
+    .vb-btn--gold:hover { background: #EDCA9B; }
+    .vb-btn--ghost {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.24);
+      color: #FFFFFF;
+    }
+    .vb-btn--ghost:hover { background: rgba(255,255,255,0.16); }
+
+    .vb-eyebrow {
+      font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .vb-header h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.15;
+    }
+    .vb-header h1 em {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--gold);
+      font-size: 1.14em;
+    }
+    .vb-header p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: rgba(246, 244, 238, 0.84);
+      max-width: 780px;
+    }
+
+    /* Main Content */
+    .vb-body {
+      padding: 36px 44px;
+    }
+    .top-pick {
+      background: linear-gradient(135deg, #F6F4EE 0%, #EFE8DB 100%);
+      border: 1.5px solid rgba(226, 184, 128, 0.85);
+      border-radius: 16px;
+      padding: 22px 26px;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .top-pick__badge {
+      display: inline-block;
+      background: var(--navy);
+      color: var(--gold);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .top-pick h2 {
+      margin: 0 0 6px;
+      font-size: 1.45rem;
+      color: var(--navy);
+    }
+    .top-pick p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 620px;
+    }
+    .domain-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .domain-pill {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .domain-pill--primary {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    /* Table */
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .verify-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--green);
+      background: var(--green-bg);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 26px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 720px;
+    }
+    thead th {
+      background: var(--navy);
+      color: #FFFFFF;
+      text-align: left;
+      padding: 13px 16px;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    tbody td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr.is-featured {
+      background: rgba(226, 184, 128, 0.14);
+    }
+    .brand-col {
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 0.94rem;
+    }
+    .brand-sub {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .dom-code {
+      font-family: ui-monospace, Consolas, monospace;
+      font-weight: 700;
+      color: var(--navy-mid);
+      font-size: 0.84rem;
+    }
+    .dom-rf {
+      display: block;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .status-free {
+      display: inline-block;
+      background: var(--green-bg);
+      color: var(--green);
+      font-weight: 700;
+      font-size: 0.74rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Info notes */
+    .notes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .note-box {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      font-size: 0.84rem;
+      color: var(--ink);
+    }
+    .note-box strong { color: var(--navy); }
+
+    /* Portfolio Links */
+    .portfolio-box {
+      background: #F9FAFB;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+    }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .portfolio-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 16px;
+      text-decoration: none;
+      color: inherit;
+      transition: 0.2s ease;
+    }
+    .portfolio-item:hover {
+      border-color: var(--navy);
+      transform: translateY(-2px);
+    }
+    .portfolio-item__title {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 0.88rem;
+      margin-bottom: 3px;
+    }
+    .portfolio-item__url {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 0.74rem;
+      color: var(--gold-dark);
+      word-break: break-all;
+    }
+
+    /* V Brothers Footer */
+    .vb-footer {
+      background: var(--navy);
+      color: var(--paper);
+      padding: 22px 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+    }
+    .vb-footer__tagline {
+      font-family: ui-monospace, Consolas, monospace;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      font-size: 0.74rem;
+    }
+
+    @media (max-width: 720px) {
+      .vb-header, .vb-body, .vb-footer { padding: 24px 20px; }
+      .notes-grid, .portfolio-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { background: #FFFFFF; }
+      .page-wrap { margin: 0; box-shadow: none; border: 0; border-radius: 0; }
+      .no-print { display: none !important; }
+      .vb-header, thead th, .vb-footer, .top-pick__badge, .status-free {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <!-- Header -->
+    <header class="vb-header">
+      <div class="vb-header__top">
+        <div class="vb-logo">
+          <svg viewBox="0 0 800 800" fill="none" aria-hidden="true">
+            <rect width="800" height="800" rx="150" fill="rgba(255,255,255,0.06)" stroke="rgba(226,184,128,0.45)" stroke-width="18"/>
+            <polygon points="179.2,278.0 228.2,220.5 299.3,288.1 397.4,472.6 504.2,244.4 570.9,180.0 620.8,257.7 395.1,640.0" fill="#E2B880"/>
+          </svg>
+          <div>
+            <div class="vb-logo__name">V Brothers</div>
+            <div class="vb-logo__sub">AI Consulting · Your Fractional AI Department</div>
+          </div>
+        </div>
+        <div class="vb-header__actions no-print">
+          <a href="index.html" class="vb-btn vb-btn--gold">← Открыть сайт «Ваша Гармония»</a>
+          <button type="button" class="vb-btn vb-btn--ghost" onclick="window.print()">Печать / PDF</button>
+        </div>
+      </div>
+
+      <div class="vb-eyebrow">Brand Naming &amp; Domain Availability Audit · 16 декабря 2026</div>
+      <h1>Нейминг и свободные домены: <em>концепция «Гармония»</em></h1>
+      <p>Подборка названий для нового направления аппаратной коррекции фигуры и эстетической косметологии (г. Гусь-Хрустальный) с реальной проверкой доступности доменов по официальному реестру WHOIS <code>.ru</code> / <code>.рф</code>.</p>
+    </header>
+
+    <main class="vb-body">
+      <!-- Top Recommendation -->
+      <div class="top-pick">
+        <div>
+          <span class="top-pick__badge">★ Главная рекомендация V Brothers</span>
+          <h2>«Ваша Гармония»</h2>
+          <p>Идеальная связка-экосистема с клиникой <strong>«Ваш Доктор»</strong> (<em>«Ваш Доктор — для здоровья. Ваша Гармония — для красоты»</em>). Свободно в городе, отлично склоняется, переносит доверие ★ 4,9 на новое направление.</p>
+        </div>
+        <div class="domain-pills">
+          <span class="domain-pill domain-pill--primary">vashagarmonia.ru</span>
+          <span class="domain-pill">vashagarmoniya.ru</span>
+          <span class="domain-pill">вашагармония.рф</span>
+        </div>
+      </div>
+
+      <!-- Full Verified Table -->
+      <div class="section-title">
+        <span>Сводная таблица: Название + Проверенные свободные домены</span>
+        <span class="verify-tag">✓ Проверено через WHOIS (whois.tcinet.ru) · 16.12.2026</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>№</th>
+              <th>Предлагаемое название</th>
+              <th>Свободный домен (.ru)</th>
+              <th>Кириллический (.рф)</th>
+              <th>Статус</th>
+              <th>Позиционирование и вайб</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="is-featured">
+              <td><strong>1</strong></td>
+              <td><span class="brand-col">Ваша Гармония ★</span><span class="brand-sub">Фаворит под «Ваш Доктор»</span></td>
+              <td><span class="dom-code">vashagarmonia.ru</span><span class="dom-rf">vashagarmoniya.ru · vasha-garmonia.ru</span></td>
+              <td><span class="dom-code">вашагармония.рф</span><span class="dom-rf">ваша-гармония.рф</span></td>
+              <td><span class="status-free">Свободны</span></td>
+              <td>Единая экосистема с клиникой, личное обращение, высокий уровень доверия.</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td><span class="brand-col">Армония (Armonia)</span><span class="brand-sub">Премиум / европейский стиль</span></td>
+              <td><span class="dom-code">armonia33.ru</span><span class="dom-rf">armonia-med.ru · armonia-clinic.ru</span></td>
+              <td><span class="dom-code">армония33.рф</span><span class="dom-rf">армония-эстетика.рф</span></td>
+              <td><span class="status-free">Свободны</span></td>
+              <td>Мягкая итальянская версия «гармонии», звучит дорого и свежо.</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td><span class="brand-col">ГармоЛайн (HarmoLine)</span><span class="brand-sub">Сетевой формат (уровень Preslife)</span></td>
+              <td><span class="dom-code">garmoline.ru</span><span class="dom-rf">harmoline.ru · garmoline33.ru</span></td>
+              <td><span class="dom-code">гармолайн.рф</span></td>
+              <td><span class="status-free">Свободны</span></td>
+              <td>«Гармония + линии тела и лица» — сильное имя с потенциалом масштабирования.</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td><span class="brand-col">Код Гармонии</span><span class="brand-sub">Умная / научная эстетика</span></td>
+              <td><span class="dom-code">kod-garmonii.ru</span><span class="dom-rf">(без дефиса занят)</span></td>
+              <td><span class="dom-code">кодгармонии.рф</span></td>
+              <td><span class="status-free">Свободны</span></td>
+              <td>Ассоциация с точной диагностикой, аппаратами и формулой красоты.</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td><span class="brand-col">Точка Гармонии</span><span class="brand-sub">Уютный женский клуб / SPA</span></td>
+              <td><span class="dom-code">tochkagarmonii.ru</span><span class="dom-rf">tochka-garmonii.ru</span></td>
+              <td><span class="dom-code">точкагармонии.рф</span></td>
+              <td><span class="status-free">Свободны</span></td>
+              <td>Камерная атмосфера, забота и «место силы» без суеты.</td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td><span class="brand-col">Линия Гармонии</span><span class="brand-sub">Силуэт и омоложение</span></td>
+              <td><span class="dom-code">liniagarmonii.ru</span><span class="dom-rf">liniyagarmonii.ru · linia-garmonii.ru</span></td>
+              <td><span class="dom-code">линиягармонии.рф</span></td>
+              <td><span class="status-free">Свободны</span></td>
+              <td>Элегантный акцент на контурах фигуры и чётком овале лица.</td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td><span class="brand-col">Гармония Формы</span><span class="brand-sub">Прямо в запрос коррекции фигуры</span></td>
+              <td><span class="dom-code">garmoniaformy.ru</span><span class="dom-rf">garmonia-formy.ru · garmoniyaformy.ru</span></td>
+              <td><span class="dom-code">гармонияформы.рф</span></td>
+              <td><span class="status-free">Свободны</span></td>
+              <td>Максимально понятно с первой секунды, отлично для локального SEO.</td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td><span class="brand-col">Гармония Тела</span><span class="brand-sub">Аппаратное похудение и массаж</span></td>
+              <td><span class="dom-code">garmoniatela33.ru</span><span class="dom-rf">garmonia-tela33.ru</span></td>
+              <td><span class="dom-code">гармониятела33.рф</span></td>
+              <td><span class="status-free">Свободны</span></td>
+              <td>Прямая привязка к региону (33) и телесным программам.</td>
+            </tr>
+            <tr>
+              <td>9</td>
+              <td><span class="brand-col">ГармоМед (HarmoMed)</span><span class="brand-sub">Максимальный медицинский акцент</span></td>
+              <td><span class="dom-code">garmomed.ru</span><span class="dom-rf">harmomed.ru · garmonia-med33.ru</span></td>
+              <td><span class="dom-code">гармомед.рф</span></td>
+              <td><span class="status-free">Свободны</span></td>
+              <td>Жёсткая отстройка от бытовых студий без лицензии (включая Preslife).</td>
+            </tr>
+            <tr>
+              <td>10</td>
+              <td><span class="brand-col">ГармоЛайф (HarmoLife)</span><span class="brand-sub">Прямой ответ Preslife</span></td>
+              <td><span class="dom-code">garmolife.ru</span><span class="dom-rf">harmolife.ru · garmolife33.ru</span></td>
+              <td><span class="dom-code">гармолайф.рф</span></td>
+              <td><span class="status-free">Свободны</span></td>
+              <td>Шире и теплее, чем «пресс» — про гармоничное тело и образ жизни.</td>
+            </tr>
+            <tr>
+              <td>11</td>
+              <td><span class="brand-col">Ритм Гармонии</span><span class="brand-sub">Аппаратные методики и баланс</span></td>
+              <td><span class="dom-code">ritmgarmonii.ru</span><span class="dom-rf">ritm-garmonii.ru</span></td>
+              <td><span class="dom-code">ритмгармонии.рф</span></td>
+              <td><span class="status-free">Свободны</span></td>
+              <td>Образ мягких волн лимфодренажа, массажа и внутреннего спокойствия.</td>
+            </tr>
+            <tr>
+              <td>12</td>
+              <td><span class="brand-col">Эстетика Баланса</span><span class="brand-sub">Гармония без заезженного слова</span></td>
+              <td><span class="dom-code">estetikabalansa.ru</span><span class="dom-rf">estetika-balansa.ru</span></td>
+              <td><span class="dom-code">эстетикабаланса.рф</span></td>
+              <td><span class="status-free">Свободны</span></td>
+              <td>Статусное, современное, 100% уникальное для города и области.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Key Strategic Notes -->
+      <div class="notes-grid">
+        <div class="note-box">
+          <strong>Почему не просто «Гармония» и не «Гармония Всем»:</strong>
+          В Гусь-Хрустальном слово «Гармония» уже занято дважды (салон красоты на ул. Калинина, 16 и йога-центр), плюс спа-центр «Гармония» есть во Владимире. Вариант «Всем» уводит восприятие в эконом-сегмент, а <strong>«Ваша Гармония»</strong> даёт личный премиальный фокус и прямо стыкуется с «Вашим Доктором».
+        </div>
+        <div class="note-box">
+          <strong>Совет по регистрации доменов:</strong>
+          После утверждения названия лучше сразу забрать связку <strong>2–3 доменов</strong> (основной <code>.ru</code> + альтернативное написание + кириллический <code>.рф</code> для вывесок и сертификатов). Стоимость — ~200–400 ₽/год за домен; кириллица на вывесках в РФ также соответствует нормам 2026 года о русском языке.
+        </div>
+      </div>
+
+      <!-- Russian Demo Portfolio -->
+      <div class="portfolio-box">
+        <div class="section-title" style="margin-bottom:4px;">
+          <span>Примеры наших живых разработок для рынка РФ (медицина и эстетика)</span>
+        </div>
+        <p style="margin:0; font-size:0.84rem; color:var(--muted);">Все ссылки рабочие (проверено 16.12.2026) — можно открыть на телефоне и компьютере:</p>
+        <div class="portfolio-grid">
+          <a href="index.html" class="portfolio-item">
+            <div class="portfolio-item__title">★ Ваша Гармония (демо-концепт для вас · 6 страниц)</div>
+            <div class="portfolio-item__url">vargani4artem-boop.github.io/vasha-garmonia/</div>
+          </a>
+          <a href="https://vargani4artem-boop.github.io/dnk-cosmetology/" target="_blank" rel="noopener" class="portfolio-item">
+            <div class="portfolio-item__title">Клиника ДНК — Косметология (Дубна, МО)</div>
+            <div class="portfolio-item__url">vargani4artem-boop.github.io/dnk-cosmetology/</div>
+          </a>
+          <a href="https://vargani4artem-boop.github.io/gmtclinic-plastic/" target="_blank" rel="noopener" class="portfolio-item">
+            <div class="portfolio-item__title">GMTClinic — Пластическая хирургия (Москва)</div>
+            <div class="portfolio-item__url">vargani4artem-boop.github.io/gmtclinic-plastic/</div>
+          </a>
+          <a href="https://vargani4artem-boop.github.io/bredent-sky-arkom/" target="_blank" rel="noopener" class="portfolio-item">
+            <div class="portfolio-item__title">bredent medical SKY × АРКОМ (РФ · 14 страниц)</div>
+            <div class="portfolio-item__url">vargani4artem-boop.github.io/bredent-sky-arkom/</div>
+          </a>
+          <a href="https://vargani4artem-boop.github.io/arkom-career/" target="_blank" rel="noopener" class="portfolio-item">
+            <div class="portfolio-item__title">АРКОМ — Карьерный портал (Санкт-Петербург)</div>
+            <div class="portfolio-item__url">vargani4artem-boop.github.io/arkom-career/</div>
+          </a>
+          <a href="https://larisaberdnikova.com/academy/" target="_blank" rel="noopener" class="portfolio-item">
+            <div class="portfolio-item__title">Академия МедБизнеса Ларисы Бердниковой</div>
+            <div class="portfolio-item__url">larisaberdnikova.com/academy/</div>
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="vb-footer">
+      <div>
+        <strong>V Brothers AI Consulting</strong> · Artem Varganych (Co-Founder &amp; Senior Systems Architect)<br>
+        <span style="opacity:0.75;">WhatsApp: +1 (483) 925-0568 · Calgary, Alberta, Canada</span>
+      </div>
+      <div class="vb-footer__tagline">AI-POWERED WEB. SMART AUTOMATION. TEAM TRAINING.</div>
+    </footer>
+  </div>
+</body>
+</html>

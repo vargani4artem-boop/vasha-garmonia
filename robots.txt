@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /
+# Demo concept preview (noindex until production launch on vashagarmonia.ru)
