@@ -6,15 +6,16 @@
 window.HARMONY_DATA = {
   clinic: {
     brand: "Ваша Гармония",
-    parentClinic: "МЦ «Ваш Доктор» (ООО «Олимпия»)",
+    legalName: "ИП Карданова-Дмитриева Ольга Александровна",
+    parentClinic: "Экосистема МЦ «Ваш Доктор»",
     city: "Гусь-Хрустальный",
     address: "г. Гусь-Хрустальный, Теплицкий пр-т, д. 23",
     phoneDisplay: "8 (49241) 3-70-90",
     phoneHref: "tel:+74924137090",
     hours: "Пн–Пт 08:00–20:00 · Сб–Вс 09:00–17:00",
     rating: "4,9",
-    inn: "3304025242",
-    ogrn: "1163328063843"
+    inn: "330400752796",
+    ogrnip: "323330000004960"
   },
 
   programs: [
@@ -25,7 +26,7 @@ window.HARMONY_DATA = {
       badgeStyle: "gold",
       title: "Знакомство с Гармонией",
       subtitle: "Идеальный старт, чтобы мягко протестировать аппараты и получить персональный план без навязывания",
-      image: "assets/hero-harmony.jpg",
+      image: "assets/hero-marble-cabinet.jpg",
       duration: "60 минут",
       priceNow: 1490,
       priceOld: 2400,

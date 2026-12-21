@@ -372,13 +372,13 @@
 
         quizRoot.innerHTML = `
           <div class="quiz-result">
-            <span class="eyebrow eyebrow--gold">Персональная рекомендация готова</span>
+            <span class="eyebrow">Персональная рекомендация готова</span>
             <h3>Вам идеально подойдёт: «${title}»</h3>
             <p style="margin:10px 0 18px;">${desc}</p>
-            <div style="font-family:var(--font-serif); font-size:2rem; font-weight:600; color:#ECC782; margin-bottom:20px;">${price}</div>
+            <div style="font-family:var(--font-serif); font-size:2rem; font-weight:700; color:#8F631C; margin-bottom:20px;">${price}</div>
             <div style="display:flex; gap:12px; flex-wrap:wrap;">
               <button type="button" class="btn btn--gold" data-book="${title} (${price})">Записаться на удобное время</button>
-              <a href="${linkHref}" class="btn btn--outline-gold">${linkText}</a>
+              <a href="${linkHref}" class="btn btn--outline">${linkText}</a>
               <button type="button" class="btn btn--soft btn--sm" id="quizRestart">Пройти заново</button>
             </div>
           </div>
@@ -576,24 +576,24 @@
   function aiReply(q) {
     const t = q.toLowerCase();
     if (t.includes("подолог") || t.includes("ногот") || t.includes("врос") || t.includes("стоп") || t.includes("педикюр") || t.includes("грибок") || t.includes("мозол") || t.includes("трещин") || t.includes("нити") || t.includes("титан") || t.includes("скоб") || t.includes("бородавк")) {
-      return `У нас ведёт приём профильный <strong>подолог</strong> (33 услуги по официальному прайсу):<br>• Консультация с манипуляциями — <strong>500 ₽</strong> (отдельно — 1 000 ₽)<br>• Вросший ноготь — от <strong>1 000 ₽</strong>, титановая нить — <strong>3 000 ₽</strong>, скоба UniBrace — <strong>4 000 ₽</strong><br>• Гигиенический педикюр / комплексная стопа — <strong>2 500 ₽</strong>, диабетическая стопа — <strong>4 000 ₽</strong><br>• Стержневая мозоль — <strong>1 000 ₽</strong>, грибок / онихомикоз — от <strong>2 000 ₽</strong>.<br><br><a href="podology.html" style="color:#022B1F; font-weight:700; text-decoration:underline;">Открыть все услуги подолога →</a>`;
+      return `У нас ведёт приём профильный <strong>подолог</strong> (33 услуги по официальному прайсу):<br>• Консультация с манипуляциями — <strong>500 ₽</strong> (отдельно — 1 000 ₽)<br>• Вросший ноготь — от <strong>1 000 ₽</strong>, титановая нить — <strong>3 000 ₽</strong>, скоба UniBrace — <strong>4 000 ₽</strong><br>• Гигиенический педикюр / комплексная стопа — <strong>2 500 ₽</strong>, диабетическая стопа — <strong>4 000 ₽</strong><br>• Стержневая мозоль — <strong>1 000 ₽</strong>, грибок / онихомикоз — от <strong>2 000 ₽</strong>.<br><br><a href="podology.html" style="color:#8F631C; font-weight:700; text-decoration:underline;">Открыть все услуги подолога →</a>`;
     }
     if (t.includes("косметол") || t.includes("биоревитал") || t.includes("чистк") || t.includes("пилинг") || t.includes("лиц") || t.includes("морщин") || t.includes("альгинат") || t.includes("скино") || t.includes("тетраскил")) {
-      return `На странице <strong>косметолога</strong> доступны реальные процедуры и цены:<br>• УЗ-чистка лица (60 мин) — <strong>1 800 ₽</strong><br>• Терапия «Сияние кожи» / «Возрождение» — <strong>2 000 ₽</strong>, «Интенсивный лифтинг» — <strong>2 500 ₽</strong><br>• Массаж лица + альгинатная маска — <strong>2 000 ₽</strong>, химический пилинг — <strong>2 000 ₽</strong><br>• Биоревитализация (Скино Про / Тетраскил) — от <strong>245 ₽ за 0,1 мл</strong> (~2 450–2 600 ₽/мл).<br><br><a href="cosmetology.html" style="color:#022B1F; font-weight:700; text-decoration:underline;">Открыть страницу косметолога →</a>`;
+      return `На странице <strong>косметолога</strong> доступны реальные процедуры и цены:<br>• УЗ-чистка лица (60 мин) — <strong>1 800 ₽</strong><br>• Терапия «Сияние кожи» / «Возрождение» — <strong>2 000 ₽</strong>, «Интенсивный лифтинг» — <strong>2 500 ₽</strong><br>• Массаж лица + альгинатная маска — <strong>2 000 ₽</strong>, химический пилинг — <strong>2 000 ₽</strong><br>• Биоревитализация (Скино Про / Тетраскил) — от <strong>245 ₽ за 0,1 мл</strong> (~2 450–2 600 ₽/мл).<br><br><a href="cosmetology.html" style="color:#8F631C; font-weight:700; text-decoration:underline;">Открыть страницу косметолога →</a>`;
     }
     if (t.includes("обертыв") || t.includes("обёртыв") || t.includes("шоколад") || t.includes("бандаж")) {
-      return `Делаем профессиональные обёртывания тела:<br>• <strong>Бандажное обёртывание</strong> (лимфодренаж и минус объёмы) — <strong>1 600 ₽</strong> (код 1090)<br>• <strong>Шоколадное обёртывание</strong> проблемных зон (70 мин) — <strong>2 100 ₽</strong> (код 1089).<br><br><a href="#" data-book="Обёртывание тела (бандажное / шоколадное)" style="color:#022B1F; font-weight:700; text-decoration:underline;">Записаться на обёртывание →</a>`;
+      return `Делаем профессиональные обёртывания тела:<br>• <strong>Бандажное обёртывание</strong> (лимфодренаж и минус объёмы) — <strong>1 600 ₽</strong> (код 1090)<br>• <strong>Шоколадное обёртывание</strong> проблемных зон (70 мин) — <strong>2 100 ₽</strong> (код 1089).<br><br><a href="#" data-book="Обёртывание тела (бандажное / шоколадное)" style="color:#8F631C; font-weight:700; text-decoration:underline;">Записаться на обёртывание →</a>`;
     }
     if (t.includes("живот") || t.includes("похуд") || t.includes("объём") || t.includes("объем") || t.includes("бок") || t.includes("отёк") || t.includes("отек") || t.includes("целлюл") || t.includes("lpg")) {
-      return `Для коррекции фигуры идеально работает комплекс <strong>«Лёгкость и плоский силуэт»</strong> (LPG B-Flexy + Metlix/G5 + прессотерапия WR08) за <strong>2 490 ₽</strong> или пробный визит <strong>«Знакомство с Гармонией» за 1 490 ₽</strong>.<br><br><a href="programs.html" style="color:#022B1F; font-weight:700; text-decoration:underline;">Смотреть программы коррекции →</a>`;
+      return `Для коррекции фигуры идеально работает комплекс <strong>«Лёгкость и плоский силуэт»</strong> (LPG B-Flexy + Metlix/G5 + прессотерапия WR08) за <strong>2 490 ₽</strong> или пробный визит <strong>«Знакомство с Гармонией» за 1 490 ₽</strong>.<br><br><a href="programs.html" style="color:#8F631C; font-weight:700; text-decoration:underline;">Смотреть программы коррекции →</a>`;
     }
     if (t.includes("цен") || t.includes("стоит") || t.includes("прайс") || t.includes("абонемент")) {
-      return `Все официальные прайсы собраны на странице <strong>«Цены»</strong> (3 вкладки: Коррекция фигуры + калькулятор курса до −25%, Косметолог 1082–1093 и Подолог 1500–1532).<br><br><a href="prices.html" style="color:#022B1F; font-weight:700; text-decoration:underline;">Открыть все цены и калькулятор →</a>`;
+      return `Все официальные прайсы собраны на странице <strong>«Цены»</strong> (3 вкладки: Коррекция фигуры + калькулятор курса до −25%, Косметолог 1082–1093 и Подолог 1500–1532).<br><br><a href="prices.html" style="color:#8F631C; font-weight:700; text-decoration:underline;">Открыть все цены и калькулятор →</a>`;
     }
     if (t.includes("сертификат") || t.includes("подар")) {
-      return `Мы оформляем бумажные и электронные <strong>подарочные сертификаты</strong> на любую программу (коррекция фигуры, косметолог, обёртывания, подолог) или на сумму от 2 000 ₽.<br><br><a href="#" data-book="Подарочный сертификат Ваша Гармония" style="color:#022B1F; font-weight:700; text-decoration:underline;">Оформить сертификат →</a>`;
+      return `Мы оформляем бумажные и электронные <strong>подарочные сертификаты</strong> на любую программу (коррекция фигуры, косметолог, обёртывания, подолог) или на сумму от 2 000 ₽.<br><br><a href="#" data-book="Подарочный сертификат Ваша Гармония" style="color:#8F631C; font-weight:700; text-decoration:underline;">Оформить сертификат →</a>`;
     }
-    return `С радостью помогу! Выберите направление: <strong>Коррекция фигуры</strong> (от 1 490 ₽), <strong>Косметолог</strong> (чистка, уходы, биоревитализация, обёртывания — от 1 000 ₽) или <strong>Подолог</strong> (33 услуги — от 500 ₽).<br><br><a href="#" data-book="Консультация специалиста Ваша Гармония" style="color:#022B1F; font-weight:700; text-decoration:underline;">Записаться онлайн →</a>`;
+    return `С радостью помогу! Выберите направление: <strong>Коррекция фигуры</strong> (от 1 490 ₽), <strong>Косметолог</strong> (чистка, уходы, биоревитализация, обёртывания — от 1 000 ₽) или <strong>Подолог</strong> (33 услуги — от 500 ₽).<br><br><a href="#" data-book="Консультация специалиста Ваша Гармония" style="color:#8F631C; font-weight:700; text-decoration:underline;">Записаться онлайн →</a>`;
   }
 
   if (aiFab && aiDrawer) {

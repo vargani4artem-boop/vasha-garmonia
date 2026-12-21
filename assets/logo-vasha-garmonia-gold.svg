@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 210" fill="none" role="img" aria-label="Ваша Гармония">
+  <defs>
+    <linearGradient id="vgGoldFull" x1="20" y1="10" x2="240" y2="195" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DFB45F"/>
+      <stop offset="48%" stop-color="#B98732"/>
+      <stop offset="100%" stop-color="#8C601B"/>
+    </linearGradient>
+  </defs>
+  <!-- Emblem centered -->
+  <g transform="translate(60, 6)">
+    <path d="M18 46 C26 2, 114 2, 122 46 C112 9, 28 9, 18 46 Z" fill="url(#vgGoldFull)"/>
+    <circle cx="70" cy="29" r="7.2" fill="url(#vgGoldFull)"/>
+    <path d="M70 39 C58 39, 53 50, 61 63 C64 67, 68 71, 70 73 C72 71, 76 67, 79 63 C87 50, 82 39, 70 39 Z M70 44.5 C76.5 44.5, 79 51.5, 73.8 60 C72.2 62.6, 70.8 64.5, 70 65.5 C69.2 64.5, 67.8 62.6, 66.2 60 C61 51.5, 63.5 44.5, 70 44.5 Z" fill="url(#vgGoldFull)"/>
+    <path d="M36 47 C48 48, 60 56, 69 68 C78 78, 93 84, 112 79 C95 89, 75 83, 64 71 C53 59, 44 54, 41 54 C44 65, 52 75, 63 80 C48 79, 36 66, 36 47 Z" fill="url(#vgGoldFull)"/>
+    <path d="M104 47 C92 48, 80 56, 71 68 C62 78, 47 84, 28 79 C45 89, 65 83, 76 71 C87 59, 96 54, 99 54 C96 65, 88 75, 77 80 C92 79, 104 66, 104 47 Z" fill="url(#vgGoldFull)"/>
+    <path d="M14 58 C24 56, 33 61, 41 72 C34 65, 27 63, 21 64 C26 73, 37 81, 52 83 C34 86, 18 75, 14 58 Z" fill="url(#vgGoldFull)"/>
+    <path d="M126 58 C116 56, 107 61, 99 72 C106 65, 113 63, 119 64 C114 73, 103 81, 88 83 C106 86, 122 75, 126 58 Z" fill="url(#vgGoldFull)"/>
+  </g>
+  <!-- Wordmark matching client's layout -->
+  <text x="130" y="132" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="500" fill="#3B3026">Ваша</text>
+  <text x="130" y="168" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="35" font-weight="600" letter-spacing="0.8" fill="url(#vgGoldFull)">Гармония</text>
+  <!-- Bottom golden swoosh arc -->
+  <path d="M62 192 Q130 174 198 192 Q130 180 62 192 Z" fill="url(#vgGoldFull)"/>
+</svg>
