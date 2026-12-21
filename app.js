@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Ваша Гармония — Интерактивная логика всех 6 страниц
-   Квиз, фильтры, матрица аппаратов, калькулятор курса, БВИ ГОСТ, модал, ИИ-бот
+   Ваша Гармония — Интерактивная логика всех 8 страниц
+   Квиз, фильтры, Подолог (33), Косметолог (12), калькулятор, БВИ ГОСТ, ИИ-бот
    ========================================================================== */
 
 (function () {
@@ -171,39 +171,141 @@
     });
   }
 
-  // 6. Interactive 3-Step Quiz (Home Page)
+  // 6. Universal Service Catalog Renderer (Cosmetology 12 + Podology 33)
+  function renderServiceRow(item) {
+    return `
+      <div class="service-row">
+        <div class="service-row__main">
+          <div class="service-row__tags">
+            <span class="code-pill">Код ${item.code}</span>
+            <span class="cat-pill">${item.catLabel}</span>
+            ${item.duration ? `<span class="dur-pill">⏱ ${item.duration}</span>` : ""}
+          </div>
+          <h3 class="service-row__title">${item.title}</h3>
+          <p class="service-row__desc">${item.desc}</p>
+        </div>
+        <div class="service-row__side">
+          <div class="service-row__price">${item.price.toLocaleString("ru-RU")} ₽</div>
+          ${item.unitNote ? `<div class="service-row__unit">${item.unitNote}</div>` : ""}
+          <button type="button" class="btn btn--primary btn--sm" data-book="[${item.code}] ${item.title} (${item.price.toLocaleString("ru-RU")} ₽)">Записаться</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function initServiceCatalog(listElId, items, filterAttr, searchInputId, countId) {
+    const listEl = document.getElementById(listElId);
+    if (!listEl || !items) return;
+    let activeCat = "all";
+    let query = "";
+
+    function draw() {
+      const q = query.trim().toLowerCase();
+      const filtered = items.filter((item) => {
+        const catOk = activeCat === "all" || item.cat === activeCat;
+        const textOk = !q || item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.code.includes(q) || item.catLabel.toLowerCase().includes(q);
+        return catOk && textOk;
+      });
+      if (countId) {
+        const cEl = document.getElementById(countId);
+        if (cEl) cEl.textContent = `Показано услуг: ${filtered.length} из ${items.length}`;
+      }
+      listEl.innerHTML = filtered.length
+        ? filtered.map(renderServiceRow).join("")
+        : `<div class="pillar-card" style="text-align:center;">По вашему запросу ничего не найдено. Попробуйте сбросить фильтр или написать в ИИ-консультант.</div>`;
+    }
+
+    document.querySelectorAll(`[${filterAttr}]`).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(`[${filterAttr}]`).forEach((x) => x.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        activeCat = btn.getAttribute(filterAttr);
+        draw();
+      });
+    });
+
+    if (searchInputId) {
+      const inp = document.getElementById(searchInputId);
+      if (inp) {
+        inp.addEventListener("input", () => {
+          query = inp.value;
+          draw();
+        });
+      }
+    }
+
+    // Support quick problem-card jump filtering
+    document.querySelectorAll(`[data-jump-${filterAttr}]`).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetCat = btn.getAttribute(`data-jump-${filterAttr}`);
+        const matchBtn = document.querySelector(`[${filterAttr}="${targetCat}"]`);
+        if (matchBtn) matchBtn.click();
+        listEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    draw();
+  }
+
+  if (DATA) {
+    initServiceCatalog("cosmetologyList", DATA.cosmetology, "data-cosmo-filter", "cosmoSearch", "cosmoCount");
+    initServiceCatalog("podologyList", DATA.podology, "data-podo-filter", "podoSearch", "podoCount");
+  }
+
+  // 6b. Biorevitalization Volume Estimator on cosmetology.html
+  const biorevPrepSel = document.getElementById("biorevPrep");
+  const biorevVolSel = document.getElementById("biorevVol");
+  const biorevTotalEl = document.getElementById("biorevTotal");
+  const biorevBookBtn = document.getElementById("biorevBookBtn");
+  if (biorevPrepSel && biorevVolSel && biorevTotalEl) {
+    function calcBiorev() {
+      const rate01 = Number(biorevPrepSel.value);
+      const prepName = biorevPrepSel.options[biorevPrepSel.selectedIndex].text.split(" —")[0];
+      const ml = Number(biorevVolSel.value);
+      const total = Math.round(rate01 * (ml * 10));
+      biorevTotalEl.textContent = `${total.toLocaleString("ru-RU")} ₽`;
+      if (biorevBookBtn) {
+        biorevBookBtn.setAttribute("data-book", `Биоревитализация: ${prepName}, ${ml} мл (~${total.toLocaleString("ru-RU")} ₽)`);
+      }
+    }
+    biorevPrepSel.addEventListener("change", calcBiorev);
+    biorevVolSel.addEventListener("change", calcBiorev);
+    calcBiorev();
+  }
+
+  // 7. Interactive 3-Step Quiz (Home Page — now includes Body, Cosmetology & Podology!)
   const quizRoot = document.getElementById("harmonyQuiz");
   if (quizRoot && DATA) {
     const state = { step: 0, goal: null, pace: null, extra: null };
     const steps = [
       {
-        title: "Шаг 1 из 3 · Какая задача сейчас главная?",
+        title: "Шаг 1 из 3 · Какое направление сейчас актуально?",
         key: "goal",
         options: [
-          { value: "slim", title: "Убрать объёмы (живот, бока, бёдра)", sub: "Снизить объёмы и подтянуть силуэт к сезону" },
-          { value: "cellulite", title: "Снять отёчность и выровнять кожу", sub: "Лёгкость в ногах, лимфодренаж и антицеллюлит" },
-          { value: "face", title: "Освежить и подтянуть лицо", sub: "Чёткий овал, сияние и уход без уколов" },
-          { value: "recovery", title: "Бережное восстановление и тонус", sub: "После родов, нагрузок или для мягкого старта" }
+          { value: "slim", title: "Коррекция фигуры (живот, бока, отёки)", sub: "LPG B-Flexy, прессотерапия, вибромассаж, обёртывания" },
+          { value: "face", title: "Косметолог: уход, чистка или биоревитализация", sub: "Сияние кожи, лифтинг, УЗ-чистка, пилинг, массаж" },
+          { value: "podo", title: "Подолог: вросший ноготь, стопы, мозоли", sub: "Титановая нить, UniBrace, медицинский педикюр, грибок" },
+          { value: "recovery", title: "Бережное восстановление и релакс", sub: "После родов, снятие усталости или подарочный сертификат" }
         ]
       },
       {
-        title: "Шаг 2 из 3 · Как комфортно посещать студию?",
+        title: "Шаг 2 из 3 · Как комфортно начать?",
         key: "pace",
         options: [
-          { value: "intro", title: "Сначала попробовать 1 визит «Знакомство»", sub: "Оценить аппараты, атмосферу и мастера" },
-          { value: "fast", title: "Интенсив: 2–3 раза в неделю (курс 10 визитов)", sub: "Максимально быстрый заметный результат, скидка 18%" },
-          { value: "steady", title: "Спокойный ритм: 1–2 раза в неделю (5 визитов)", sub: "Мягкое преображение без спешки, скидка 10%" },
-          { value: "evening", title: "Только вечером после 18:00 или в выходные", sub: "Подберём удобные окна без очередей" }
+          { value: "intro", title: "С первичного визита или консультации", sub: "Оценить специалиста, методику и получить точный план" },
+          { value: "fast", title: "Сразу курс / комплекс с выгодой до 25%", sub: "Для максимально быстрого и стойкого эффекта" },
+          { value: "steady", title: "Разовая процедура под конкретную задачу", sub: "Например, чистка лица, обработка ногтя или обёртывание" },
+          { value: "evening", title: "Нужна запись на вечер после 17:00 или выходные", sub: "Подберём удобные окна без очередей" }
         ]
       },
       {
-        title: "Шаг 3 из 3 · Интересен ли врачебный подход «Вашего Доктора»?",
+        title: "Шаг 3 из 3 · Нужна ли медицинская диагностика в МЦ «Ваш Доктор»?",
         key: "extra",
         options: [
-          { value: "med", title: "Да, хочу проверить причины отёков/веса", sub: "Удобно: анализы и врачи рядом в одном здании" },
-          { value: "spa", title: "Нужны только аппаратные процедуры и уход", sub: "Чистая эстетика, комфорт и расслабление" },
-          { value: "gift", title: "Подбираю в подарок (сертификат)", sub: "Оформим красивый сертификат в день обращения" },
-          { value: "consult", title: "Посоветуюсь со специалистом на месте", sub: "Решим после бесплатной оценки на первом визите" }
+          { value: "med", title: "Да, удобно сдать анализы / пройти врача рядом", sub: "Анализы на грибок, гормоны, УЗИ в том же здании" },
+          { value: "spa", title: "Нужны только профильные процедуры", sub: "Комфорт, стерильность и чёткий результат" },
+          { value: "gift", title: "Подбираю в подарок (сертификат)", sub: "Оформим бумажный или электронный сертификат от 2 000 ₽" },
+          { value: "consult", title: "Решим со специалистом на месте", sub: "Без давления и навязывания лишних услуг" }
         ]
       }
     ];
@@ -241,38 +343,43 @@
           });
         }
       } else {
-        const map = {
-          slim: DATA.programs.find((p) => p.id === "flat-belly"),
-          cellulite: DATA.programs.find((p) => p.id === "anti-edema"),
-          face: DATA.programs.find((p) => p.id === "face-glow"),
-          recovery: DATA.programs.find((p) => p.id === "postpartum")
-        };
-        const match = state.pace === "intro" ? DATA.programs[0] : (map[state.goal] || DATA.programs[0]);
-        const bonus = state.extra === "med"
-          ? "Дополнительно подготовим короткий чек-лист обследований в МЦ «Ваш Доктор» (щитовидная железа, ферритин, витамин D)."
-          : state.extra === "gift"
-            ? "Оформим программу в виде именного подарочного сертификата с открытой датой."
-            : "На первом визите зафиксируем стартовые замеры и составим комфортный график без навязывания.";
+        let title, desc, price, linkHref, linkText;
+        if (state.goal === "podo") {
+          title = "Приём подолога с обработкой (или гигиенический педикюр)";
+          desc = "Консультация подолога с выполнением манипуляций — 500 ₽, комплексная обработка стопы — 2 500 ₽, безболезненная помощь при вросшем ногте — от 1 000 ₽.";
+          price = "от 500 ₽";
+          linkHref = "podology.html";
+          linkText = "Открыть все 33 услуги подолога →";
+        } else if (state.goal === "face") {
+          title = "Уход косметолога: «Интенсивный лифтинг» или УЗ-чистка лица";
+          desc = "60-минутная терапия «Интенсивный лифтинг» (2 500 ₽), «Сияние кожи» (2 000 ₽) или ультразвуковая чистка (1 800 ₽). Также доступна биоревитализация лица.";
+          price = "от 1 800 ₽";
+          linkHref = "cosmetology.html";
+          linkText = "Смотреть страницу косметолога →";
+        } else if (state.goal === "recovery") {
+          title = "Восстановление и релакс («Знакомство» или Шоколадное обёртывание)";
+          desc = "Мягкий старт: первый визит «Знакомство с Гармонией» (1 490 ₽) или шоколадное обёртывание 70 мин (2 100 ₽) для глубокого отдыха и тонуса кожи.";
+          price = "от 1 490 ₽";
+          linkHref = "programs.html";
+          linkText = "Все программы коррекции →";
+        } else {
+          title = state.pace === "intro" ? "Знакомство с Гармонией (1-й визит)" : "Лёгкость и плоский силуэт (3-в-1)";
+          desc = "LPG-массаж B-Flexy + вибромассаж Metlix/G5 + прессотерапия WR08 (+ бандажное обёртывание по показаниям). При курсе 10–15 визитов скидка до 25%.";
+          price = state.pace === "intro" ? "1 490 ₽" : "2 490 ₽";
+          linkHref = "prices.html";
+          linkText = "Рассчитать курс в калькуляторе →";
+        }
 
         quizRoot.innerHTML = `
           <div class="quiz-result">
-            <span class="eyebrow" style="color:#F2D1A0;">Персональная рекомендация готова</span>
-            <h3>Вам идеально подойдёт: «${match.title}»</h3>
-            <p style="margin:10px 0 14px;">${match.subtitle}</p>
-            <p style="font-size:0.9rem; margin-bottom:20px;">${bonus}</p>
-            <div style="display:flex; align-items:center; gap:20px; flex-wrap:wrap; margin-bottom:22px;">
-              <div>
-                <div style="font-size:0.78rem; opacity:0.75;">Спеццена первого визита</div>
-                <div style="font-family:var(--font-serif); font-size:2rem; font-weight:600;">${match.priceNow.toLocaleString("ru-RU")} ₽ <span style="font-size:1rem; text-decoration:line-through; opacity:0.6;">${match.priceOld.toLocaleString("ru-RU")} ₽</span></div>
-              </div>
-              <div>
-                <div style="font-size:0.78rem; opacity:0.75;">Выгода при курсе 10 визитов</div>
-                <div style="font-weight:700; color:#F2D1A0;">до 25% экономии</div>
-              </div>
-            </div>
+            <span class="eyebrow eyebrow--gold">Персональная рекомендация готова</span>
+            <h3>Вам идеально подойдёт: «${title}»</h3>
+            <p style="margin:10px 0 18px;">${desc}</p>
+            <div style="font-family:var(--font-serif); font-size:2rem; font-weight:600; color:#ECC782; margin-bottom:20px;">${price}</div>
             <div style="display:flex; gap:12px; flex-wrap:wrap;">
-              <button type="button" class="btn btn--accent" data-book="${match.title} (из квиза — ${match.priceNow.toLocaleString("ru-RU")} ₽)">Зафиксировать цену и записаться</button>
-              <button type="button" class="btn btn--soft" id="quizRestart">Пройти заново</button>
+              <button type="button" class="btn btn--gold" data-book="${title} (${price})">Записаться на удобное время</button>
+              <a href="${linkHref}" class="btn btn--outline-gold">${linkText}</a>
+              <button type="button" class="btn btn--soft btn--sm" id="quizRestart">Пройти заново</button>
             </div>
           </div>
         `;
@@ -285,7 +392,7 @@
     renderQuiz();
   }
 
-  // 7. Equipment Page Matrix
+  // 8. Equipment Page Matrix
   const eqGrid = document.getElementById("equipmentGrid");
   if (eqGrid && DATA) {
     function renderEq(zone) {
@@ -326,7 +433,7 @@
     });
   }
 
-  // 8. Prices Page: Single Price List + Interactive Course Calculator
+  // 9. Prices Page: 3-tab full price view + Interactive Course Calculator
   const singlePricesEl = document.getElementById("singlePricesList");
   if (singlePricesEl && DATA) {
     singlePricesEl.innerHTML = DATA.singlePrices.map((item) => `
@@ -342,6 +449,27 @@
       </div>
     `).join("");
   }
+
+  const pricesCosmoEl = document.getElementById("pricesCosmoList");
+  if (pricesCosmoEl && DATA) {
+    pricesCosmoEl.innerHTML = DATA.cosmetology.map(renderServiceRow).join("");
+  }
+
+  const pricesPodoEl = document.getElementById("pricesPodoList");
+  if (pricesPodoEl && DATA) {
+    pricesPodoEl.innerHTML = DATA.podology.map(renderServiceRow).join("");
+  }
+
+  document.querySelectorAll("[data-price-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-price-tab]").forEach((x) => x.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      const target = btn.getAttribute("data-price-tab");
+      document.querySelectorAll("[data-price-panel]").forEach((panel) => {
+        panel.style.display = panel.getAttribute("data-price-panel") === target ? "block" : "none";
+      });
+    });
+  });
 
   const calcItemsEl = document.getElementById("calcItems");
   if (calcItemsEl && DATA) {
@@ -408,7 +536,7 @@
     renderCalc();
   }
 
-  // 9. FAQ Accordion
+  // 10. FAQ Accordion
   const faqRoot = document.getElementById("faqList");
   if (faqRoot && DATA) {
     faqRoot.innerHTML = DATA.faqs.map((f, idx) => `
@@ -428,7 +556,7 @@
     });
   }
 
-  // 10. Floating AI Consultant Widget («Гармония AI»)
+  // 11. Floating AI Consultant Widget («Гармония AI» — Body + Cosmetology + Podology!)
   const aiFab = document.getElementById("aiFab");
   const aiDrawer = document.getElementById("aiDrawer");
   const aiClose = document.getElementById("aiClose");
@@ -447,25 +575,25 @@
 
   function aiReply(q) {
     const t = q.toLowerCase();
-    if (t.includes("живот") || t.includes("похуд") || t.includes("объём") || t.includes("объем") || t.includes("бок")) {
-      return `Для уменьшения объёмов лучше всего работает комплекс <strong>«Лёгкость и плоский силуэт»</strong>: LPG B-Flexy + вибромассаж Metlix + прессотерапия WR08 (<strong>2 490 ₽</strong> вместо 3 550 ₽). <br><br><a href="#" data-book="Лёгкость и плоский силуэт (2 490 ₽)" style="color:#1D3C34; font-weight:700; text-decoration:underline;">Записаться на первый визит →</a>`;
+    if (t.includes("подолог") || t.includes("ногот") || t.includes("врос") || t.includes("стоп") || t.includes("педикюр") || t.includes("грибок") || t.includes("мозол") || t.includes("трещин") || t.includes("нити") || t.includes("титан") || t.includes("скоб") || t.includes("бородавк")) {
+      return `У нас ведёт приём профильный <strong>подолог</strong> (33 услуги по официальному прайсу):<br>• Консультация с манипуляциями — <strong>500 ₽</strong> (отдельно — 1 000 ₽)<br>• Вросший ноготь — от <strong>1 000 ₽</strong>, титановая нить — <strong>3 000 ₽</strong>, скоба UniBrace — <strong>4 000 ₽</strong><br>• Гигиенический педикюр / комплексная стопа — <strong>2 500 ₽</strong>, диабетическая стопа — <strong>4 000 ₽</strong><br>• Стержневая мозоль — <strong>1 000 ₽</strong>, грибок / онихомикоз — от <strong>2 000 ₽</strong>.<br><br><a href="podology.html" style="color:#022B1F; font-weight:700; text-decoration:underline;">Открыть все услуги подолога →</a>`;
     }
-    if (t.includes("отёк") || t.includes("отек") || t.includes("целлюл") || t.includes("ног")) {
-      return `При отёчности и целлюлите рекомендую программу <strong>«Детокс и гладкая кожа»</strong> (прессотерапия WR08 + Turbo G10) за <strong>2 190 ₽</strong> — лёгкость чувствуется уже после первого сеанса. <br><br><a href="#" data-book="Детокс и гладкая кожа (2 190 ₽)" style="color:#1D3C34; font-weight:700; text-decoration:underline;">Выбрать удобное время →</a>`;
+    if (t.includes("косметол") || t.includes("биоревитал") || t.includes("чистк") || t.includes("пилинг") || t.includes("лиц") || t.includes("морщин") || t.includes("альгинат") || t.includes("скино") || t.includes("тетраскил")) {
+      return `На странице <strong>косметолога</strong> доступны реальные процедуры и цены:<br>• УЗ-чистка лица (60 мин) — <strong>1 800 ₽</strong><br>• Терапия «Сияние кожи» / «Возрождение» — <strong>2 000 ₽</strong>, «Интенсивный лифтинг» — <strong>2 500 ₽</strong><br>• Массаж лица + альгинатная маска — <strong>2 000 ₽</strong>, химический пилинг — <strong>2 000 ₽</strong><br>• Биоревитализация (Скино Про / Тетраскил) — от <strong>245 ₽ за 0,1 мл</strong> (~2 450–2 600 ₽/мл).<br><br><a href="cosmetology.html" style="color:#022B1F; font-weight:700; text-decoration:underline;">Открыть страницу косметолога →</a>`;
     }
-    if (t.includes("лиц") || t.includes("морщин") || t.includes("овал") || t.includes("кожа")) {
-      return `Для лица без уколов и реабилитации идеально подходит <strong>«Сияние и лифтинг лица»</strong>: LPG лица B-Flexy (20 мин) + уход на греческой косметике Juliette Armand (<strong>2 600 ₽</strong>). <br><br><a href="#" data-book="Сияние и лифтинг лица (2 600 ₽)" style="color:#1D3C34; font-weight:700; text-decoration:underline;">Записаться на уход →</a>`;
+    if (t.includes("обертыв") || t.includes("обёртыв") || t.includes("шоколад") || t.includes("бандаж")) {
+      return `Делаем профессиональные обёртывания тела:<br>• <strong>Бандажное обёртывание</strong> (лимфодренаж и минус объёмы) — <strong>1 600 ₽</strong> (код 1090)<br>• <strong>Шоколадное обёртывание</strong> проблемных зон (70 мин) — <strong>2 100 ₽</strong> (код 1089).<br><br><a href="#" data-book="Обёртывание тела (бандажное / шоколадное)" style="color:#022B1F; font-weight:700; text-decoration:underline;">Записаться на обёртывание →</a>`;
+    }
+    if (t.includes("живот") || t.includes("похуд") || t.includes("объём") || t.includes("объем") || t.includes("бок") || t.includes("отёк") || t.includes("отек") || t.includes("целлюл") || t.includes("lpg")) {
+      return `Для коррекции фигуры идеально работает комплекс <strong>«Лёгкость и плоский силуэт»</strong> (LPG B-Flexy + Metlix/G5 + прессотерапия WR08) за <strong>2 490 ₽</strong> или пробный визит <strong>«Знакомство с Гармонией» за 1 490 ₽</strong>.<br><br><a href="programs.html" style="color:#022B1F; font-weight:700; text-decoration:underline;">Смотреть программы коррекции →</a>`;
     }
     if (t.includes("цен") || t.includes("стоит") || t.includes("прайс") || t.includes("абонемент")) {
-      return `Первый визит <strong>«Знакомство с Гармонией»</strong> стоит <strong>1 490 ₽</strong> (диагностика + процедура). Разовый LPG тела — от 1 150 ₽, прессотерапия — 1 050 ₽. На курсы 5–15 сеансов действует выгода до <strong>25%</strong>. <br><br><a href="prices.html" style="color:#1D3C34; font-weight:700; text-decoration:underline;">Открыть калькулятор курса →</a>`;
+      return `Все официальные прайсы собраны на странице <strong>«Цены»</strong> (3 вкладки: Коррекция фигуры + калькулятор курса до −25%, Косметолог 1082–1093 и Подолог 1500–1532).<br><br><a href="prices.html" style="color:#022B1F; font-weight:700; text-decoration:underline;">Открыть все цены и калькулятор →</a>`;
     }
     if (t.includes("сертификат") || t.includes("подар")) {
-      return `Мы оформляем бумажные и электронные <strong>подарочные сертификаты</strong> на любую программу или сумму от 2 000 ₽ — отличный подарок к праздникам! <br><br><a href="#" data-book="Подарочный сертификат Ваша Гармония" style="color:#1D3C34; font-weight:700; text-decoration:underline;">Оформить сертификат →</a>`;
+      return `Мы оформляем бумажные и электронные <strong>подарочные сертификаты</strong> на любую программу (коррекция фигуры, косметолог, обёртывания, подолог) или на сумму от 2 000 ₽.<br><br><a href="#" data-book="Подарочный сертификат Ваша Гармония" style="color:#022B1F; font-weight:700; text-decoration:underline;">Оформить сертификат →</a>`;
     }
-    if (t.includes("противопоказ") || t.includes("врач") || t.includes("лиценз")) {
-      return `Мы работаем в экосистеме МЦ «Ваш Доктор» (медлицензия, рейтинг ★ 4,9). Перед стартом оцениваем противопоказания (острые воспаления, тромбофлебит, беременность и др.), а при желании можно сдать анализы или пройти врача в том же здании.`;
-    }
-    return `С радостью помогу! Самый комфортный первый шаг — программа <strong>«Знакомство с Гармонией» за 1 490 ₽</strong> (консультация + аппаратная процедура + персональный план без навязывания). <br><br><a href="#" data-book="Знакомство с Гармонией (1 490 ₽)" style="color:#1D3C34; font-weight:700; text-decoration:underline;">Записаться онлайн →</a>`;
+    return `С радостью помогу! Выберите направление: <strong>Коррекция фигуры</strong> (от 1 490 ₽), <strong>Косметолог</strong> (чистка, уходы, биоревитализация, обёртывания — от 1 000 ₽) или <strong>Подолог</strong> (33 услуги — от 500 ₽).<br><br><a href="#" data-book="Консультация специалиста Ваша Гармония" style="color:#022B1F; font-weight:700; text-decoration:underline;">Записаться онлайн →</a>`;
   }
 
   if (aiFab && aiDrawer) {
@@ -475,7 +603,7 @@
       chip.addEventListener("click", () => {
         const q = chip.textContent;
         appendMsg(q, "user");
-        setTimeout(() => appendMsg(aiReply(q), "bot"), 260);
+        setTimeout(() => appendMsg(aiReply(q), "bot"), 240);
       });
     });
     function sendCustom() {
@@ -483,7 +611,7 @@
       if (!val) return;
       appendMsg(val, "user");
       aiInput.value = "";
-      setTimeout(() => appendMsg(aiReply(val), "bot"), 280);
+      setTimeout(() => appendMsg(aiReply(val), "bot"), 260);
     }
     if (aiSend) aiSend.addEventListener("click", sendCustom);
     if (aiInput) aiInput.addEventListener("keydown", (e) => { if (e.key === "Enter") sendCustom(); });

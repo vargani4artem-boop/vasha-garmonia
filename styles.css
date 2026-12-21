@@ -274,13 +274,13 @@ h3 { font-size: clamp(1.35rem, 2vw, 1.75rem); }
 .nav {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 15px;
 }
 
 .nav__link {
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 600;
-  color: rgba(249, 244, 234, 0.84);
+  color: rgba(249, 244, 234, 0.86);
   position: relative;
   padding: 6px 0;
   transition: var(--transition);
@@ -1231,7 +1231,171 @@ body.is-bvi .card, body.is-bvi .pillar-card, body.is-bvi .quiz-box, body.is-bvi 
   box-shadow: none !important;
 }
 
+/* Search Input & Service Catalog Rows (Podology / Cosmetology) */
+.catalog-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.search-box {
+  position: relative;
+  min-width: 260px;
+  flex: 1;
+  max-width: 380px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 11px 16px 11px 40px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  font-size: 0.9rem;
+  color: var(--ink);
+  outline: none;
+  transition: var(--transition);
+}
+
+.search-box input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(2, 43, 31, 0.08);
+}
+
+.search-box__icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: 0.92rem;
+  pointer-events: none;
+}
+
+.service-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 20px 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: var(--transition);
+}
+
+.service-row:hover {
+  border-color: rgba(212, 174, 99, 0.65);
+  box-shadow: var(--shadow-sm);
+}
+
+.service-row__main {
+  flex: 1;
+  min-width: 240px;
+}
+
+.service-row__tags {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.code-pill {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--surface-sage);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.cat-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+}
+
+.dur-pill {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.service-row__title {
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: var(--primary);
+  margin: 0 0 5px;
+}
+
+.service-row__desc {
+  font-size: 0.87rem;
+  color: var(--ink-soft);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.service-row__side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.service-row__price {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.service-row__unit {
+  font-size: 0.74rem;
+  color: var(--accent-text);
+  font-weight: 600;
+  margin-top: -4px;
+}
+
+/* Biorev volume mini-box */
+.biorev-box {
+  background: var(--emerald-grad);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-lg);
+  padding: 28px 32px;
+  color: #FAF6EE;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.biorev-box h3 { color: #FFFFFF; margin-bottom: 6px; }
+.biorev-box p { color: rgba(250, 246, 238, 0.84); margin: 0; font-size: 0.9rem; max-width: 560px; }
+
+.biorev-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 280px;
+}
+
 /* Responsive */
+@media (max-width: 1180px) {
+  .nav { display: none; }
+  .burger { display: inline-flex; }
+}
+
 @media (max-width: 1060px) {
   .nav { display: none; }
   .burger { display: inline-flex; }
@@ -1257,6 +1421,13 @@ body.is-bvi .card, body.is-bvi .pillar-card, body.is-bvi .quiz-box, body.is-bvi 
   .top-strip__group { gap: 8px; }
   .demo-ribbon__inner { align-items: flex-start; }
   .demo-ribbon { font-size: 0.75rem; }
+  .btn { white-space: normal; text-align: center; }
+  .service-row { flex-direction: column; padding: 18px; }
+  .service-row__main { min-width: 0; width: 100%; }
+  .service-row__side { align-items: flex-start; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; width: 100%; padding-top: 10px; border-top: 1px solid var(--border); }
+  .search-box { min-width: 0; max-width: none; width: 100%; }
+  .biorev-box { padding: 22px; }
+  .biorev-controls { min-width: 0; width: 100%; }
   .quiz-box, .split-banner__content { padding: 22px; }
   .calc-sessions { grid-template-columns: repeat(2, 1fr); }
   .ai-fab { padding: 11px 14px; right: 14px; bottom: 14px; }
