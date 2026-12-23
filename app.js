@@ -401,8 +401,9 @@
         : DATA.equipment.filter((e) => e.zones.includes(zone));
       eqGrid.innerHTML = list.map((eq) => `
         <article class="card">
+          ${eq.image ? `<div class="card__img"><img src="${eq.image}" alt="${eq.name}" loading="lazy"><span class="card__badge">${eq.tag}</span></div>` : ""}
           <div class="card__body">
-            <span class="eyebrow">${eq.tag}</span>
+            ${eq.image ? "" : `<span class="eyebrow">${eq.tag}</span>`}
             <h3 class="card__title">${eq.name}</h3>
             <p class="card__desc">${eq.summary}</p>
             <ul class="card__list">
